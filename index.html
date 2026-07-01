@@ -150,27 +150,30 @@
             <div class="is-size-5 publication-authors">
               <!-- TODO: Replace with your paper authors and their personal links -->
               <span class="author-block">
-                <a href="https://sites.google.com/site/xunyangprofile/" target="_blank">Xun Yang</a><sup>1</sup>,</span>
+                <a href="https://opanhw.github.io/" target="_blank">Haowen Pan</a><sup>1</sup>,</span>
                 <span class="author-block">
-                  <a href="https://opanhw.github.io/" target="_blank">Haowen Pan</a><sup>1</sup>,</span>
+                  <a href="https://sites.google.com/site/xunyangprofile/" target="_blank">Xun Yang</a><sup>1</sup>,</span>
                   <span class="author-block">
-                    <a href="https://bakser.github.io/" target="_blank">Xiaozhi Wang</a><sup>2</sup>
+                    <a href="https://scholar.google.com/citations?hl=zh-CN&user=_epQEbgAAAAJ" target="_blank">Rong Dai</a><sup>1</sup>
                   </span>
                   <span class="author-block">
-                    <a href="https://taominer.github.io/" target="_blank">Yixin Cao</a><sup>3</sup>,</span>
+                    <a href="https://yonggangzhang9412.github.io/" target="_blank">Yonggang Zhang</a><sup>2</sup>
+                  </span>
+                  <span class="author-block">
+                    <a target="_blank">Ming Pei</a><sup>1</sup>,</span>
                     <span class="author-block">
-                      <a href="https://keg.cs.tsinghua.edu.cn/persons/ljz/" target="_blank">Juanzi Li</a><sup>2</sup>,</span>
+                      <a href="https://tongliang-liu.github.io/" target="_blank">Tongliang Liu</a><sup>3</sup>,</span>
                       <span class="author-block">
-                        <a href="https://sites.google.com/view/meng-wang/home" target="_blank">Meng Wang</a><sup>4</sup>
+                        <a href="https://bhanml.github.io/" target="_blank">Bo Han</a><sup>4</sup>
                       </span>
                   </div>
 
                   <div class="is-size-5 publication-authors">
                     <!-- TODO: Replace with your institution and conference/journal info -->
                     <span class="author-block"><sup>1</sup>University of Science and Technology of China<br>
-                      <sup>2</sup>Department of Computer Science and Technology, BNRist, Tsinghua University<br>
-                      <sup>3</sup>School of Computer Science, Fudan University<br>
-                      <sup>4</sup>Hefei University of Technology
+                      <sup>2</sup>Hong Kong University of Science and Technology<br>
+                      <sup>3</sup>The University of Sydney<br>
+                      <sup>4</sup>Hong Kong Baptist University
                     </span>
                   </div>
 
@@ -187,20 +190,9 @@
                       </a>
                     </span>
 
-                    <!-- TODO: Add your supplementary material PDF or remove this section -->
-                    <span class="link-block">
-                      <a href="static/pdfs/supplementFile.pdf" target="_blank"
-                      class="external-link button is-normal is-rounded is-dark">
-                      <span class="icon">
-                        <i class="fas fa-file-pdf"></i>
-                      </span>
-                      <span>Supplementary</span>
-                    </a>
-                  </span>
-
                   <!-- TODO: Replace with your GitHub repository URL -->
                   <span class="link-block">
-                    <a href="https://github.com/opanhw/fine-unified-editing-code" target="_blank"
+                    <a href="https://github.com/opanhw/surf-guard-code" target="_blank"
                     class="external-link button is-normal is-rounded is-dark">
                     <span class="icon">
                       <i class="fab fa-github"></i>
@@ -224,7 +216,7 @@
         </p>
         <br>
         <p>
-            Overview of FiNE. FiNE is a unified neuron-level model editing framework that localizes concept-relevant neurons in the FFN layers of LLMs and updates only the corresponding neuron weights. In knowledge editing, FiNE-K identifies neurons associated with a specific factual association and edits them to update the target object while preserving unrelated knowledge. In safety editing, FiNE-S locates neurons that distinguish unsafe and safe responses, then performs a two-step edit to suppress harmful behavior and refine the model toward safe, coherent outputs. By sharing the same locate-then-edit formulation, FiNE supports both reliable knowledge updating and safety enhancement in a fine-grained and interpretable manner.
+            Overview of SurF-Guard. SurF-Guard is an effective solution that addresses the limitations of direct filtering by utilizing a surrogate prompt pool with leak guards, protecting system prompts where privacy is required.
           </p>
       </div>
     </div>
@@ -240,8 +232,7 @@
         <div class="content has-text-justified">
           <!-- TODO: Replace with your paper abstract -->
           <p>
-            The rapid advancement of Large Language Models (LLMs) has underscored the need for editing techniques that enhance both the reliability and safety of model outputs. While prior locate-then-edit methods, such as ROME, achieve factual correction via causal tracing, they often overlook the internal structure of Feed-Forward Networks (FFNs) and the relational context among edited concepts, leading to brittle or incomplete updates. To address these limitations, we propose FiNE (Fine-grained Neuron-level Editing), a unified locate-then-edit framework that performs gradient-free localization and fine-grained parameter adjustment within FFNs. FiNE introduces a theoretically grounded contribution score, which can be interpreted as an efficient variant of gradient-based methods, to identify concept-relevant neurons. It further employs a composite loss to balance editing accuracy, model consistency, and output diversity. We instantiate FiNE for two complementary applications, knowledge editing (FiNE-K) and safety editing (FiNE-S), which together demonstrate the versatility of the framework. Extensive experiments on the KnowEdit and SafeEdit benchmarks show that FiNE achieves superior precision, robustness, and efficiency with minimal disruption to the model’s general behavior. These results highlight the effectiveness and scalability of fine-grained neuron editing as a unified approach to building more reliable and safer LLMs.
-          </p>
+          System prompts play a critical role in guiding the behavior of large language models (LLMs), yet they remain highly vulnerable to prompt leakage attacks that attempt to extract hidden instructions. Existing defense methods, such as defensive prompting and output filtering, typically rely on direct access to system prompts, which is impractical in many real-world scenarios, particularly in third-party LLM services and emerging prompt marketplaces where prompts are proprietary and inaccessible. To address this limitation, we propose Surrogate-based Filtering with Leak Guards (SurF-Guard), a defense framework that protects system prompts without requiring prompt visibility. The framework leverages a pool of surrogate prompts to simulate interactions with user queries and detect potential prompt leakage, while two lightweight leak guards—canary tokens and instruction identifiers—provide additional signals for identifying explicit prompt disclosure. Unlike existing defenses that assume prompt access, SurF-Guard enables effective protection in settings where system prompts remain hidden. Extensive experiments on both open-source LLMs (e.g., Vicuna, LLaMA, and GPT-series models) and real-world platforms such as Poe show that SurF-Guard substantially reduces prompt injection success rates. We further analyze the trade-off between defense strength and response quality using a response-following metric, showing that SurF-Guard achieves strong attack resistance while maintaining high-quality responses for benign inputs.          </p>
         </div>
       </div>
     </div>
